@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Foam RC plane in 3D</title>
+<meta name="claude:search" content="An interactive 3D model of a small high-wing foam RC trainer plane with an 800 mm span. You can rotate and zoom it, see where the electronics sit, and move the rudder and elevator. A blueprint-style model aircraft build viewer.">
+<style>
+:root{--bg:#dce9ee;--ink:#12303f;--panel:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f222d;--ink:#e3f0f5;--panel:#19323f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f222d;--ink:#e3f0f5;--panel:#19323f;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;display:flex;flex-direction:column}
+h1{font-size:1.25rem;margin:0}
+header,footer{padding:10px 16px}
+footer{background:var(--panel);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+#view{flex:1;min-height:200px;position:relative;overflow:hidden}
+canvas{display:block;touch-action:none;position:absolute}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:4px;padding:5px 10px}
+button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+input{vertical-align:middle;width:110px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;width:100%}
+.key i{display:inline-block;width:10px;height:10px;margin-right:5px}
+</style></head><body>
+<header><h1>Foam RC plane, 800 mm span</h1><div>Drag to rotate. Scroll or pinch to zoom.</div></header>
+<div id="view"></div>
+<footer>
+<button id="see" aria-pressed="false">See inside</button>
+<button data-v="0.7,0.45">Angle</button><button data-v="0,1.55">Top</button><button data-v="0,0">Side</button><button data-v="1.5708,0">Front</button>
+<label>Elevator <input id="el" type="range" min="-25" max="25" value="0"></label>
+<label>Rudder <input id="ru" type="range" min="-25" max="25" value="0"></label>
+<div class="key" id="key"></div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const box=document.getElementById('view');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,10,9000),P=new THREE.Group();S.add(P);
+S.add(new THREE.HemisphereLight(0xffffff,0x667788,.95));const d=new THREE.DirectionalLight(0xffffff,.35);d.position.set(-1,2,1);S.add(d);
+const foam=[];
+function mat(c){return new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide})}
+const white=mat(0xf4f4ef),orange=mat(0xf28c28);foam.push(white,orange);
+function add(geo,m,x,y,z,parent=P){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);parent.add(o);
+ o.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),new THREE.LineBasicMaterial({color:0x12303f})));return o}
+const bx=(a,b,c)=>new THREE.BoxGeometry(a,b,c);
+function flat(pts,t){const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1])));return new THREE.ExtrudeGeometry(s,{depth:t,bevelEnabled:false})}
+// x: nose to tail, y: up, z: span (mm)
+const side=[[0,0],[280,0],[600,35],[600,60],[0,60]];
+add(flat(side,5),white,0,0,-20);add(flat(side,5),white,0,0,15);
+add(bx(600,5,30),white,300,57.5,0);add(bx(280,5,30),white,140,2.5,0);
+const b=add(bx(Math.hypot(320,35),5,30),white,440,20,0);b.rotation.z=Math.atan2(35,320);
+const a=Math.asin(60/400);
+[-1,1].forEach(s=>{const g=new THREE.Group();g.position.set(0,62.5,0);g.rotation.x=-s*a;P.add(g);
+ add(bx(150,5,400),white,205,0,s*200,g);add(bx(150,5.6,45),orange,205,0,s*377,g);add(bx(4,6,390),mat(0xb08a4a),175,0,s*198,g)});
+// tail
+add(bx(55,5,300),white,547.5,62.5,0);
+const elev=new THREE.Group();elev.position.set(575,62.5,0);P.add(elev);add(bx(25,5,300),orange,12.5,0,0,elev);
+add(flat([[470,0],[565,0],[565,110],[530,110]],5),white,0,65,-2.5);
+const rud=new THREE.Group();rud.position.set(565,66,0);P.add(rud);add(flat([[0,0],[35,0],[35,109],[0,109]],5),orange,0,0,-2.5,rud);
+// motor and prop
+const cyl=(r,h)=>{const g=new THREE.CylinderGeometry(r,r,h,20);g.rotateZ(Math.PI/2);return g};
+add(bx(4,40,40),mat(0x8a6a3a),-2,30,0);add(cyl(12,22),mat(0x666d75),-15,30,0);
+add(cyl(5,10),mat(0x222222),-31,30,0);add(bx(4,127,13),mat(0x222222),-33,30,0);
+// electronics
+const parts=[['Battery, 88 g',0x2f6fd0,[75,18,29],100,15],['ESC, 41 g',0xc0392b,[60,12,26],175,12],['Receiver, 10 g',0x6b4bb5,[38,13,24],235,13],['Two servos, 7.4 g',0x1e9e6a,[22,22,11],300,16]];
+parts.forEach((p,i)=>{const m=mat(p[1]);if(i<3)add(bx(...p[2]),m,p[3],p[4],0);else[-9,9].forEach(z=>add(bx(...p[2]),m,p[3],p[4],z));
+ key.insertAdjacentHTML('beforeend',`<span><i style="background:#${p[1].toString(16).padStart(6,'0')}"></i>${p[0]}</span>`)});
+key.insertAdjacentHTML('beforeend','<span><i style="background:#ffd400;border-radius:50%"></i>Balance point, 40 mm behind the wing’s front edge</span>');
+[-60,60].forEach(z=>add(new THREE.SphereGeometry(6,12,8),mat(0xffd400),170,75,z));
+P.children.forEach(o=>{o.position.x-=280;o.position.y-=60});
+let yaw=.7,pit=.45,zoom=1,asp=1;
+function draw(){const fit=1700*Math.max(1,1.5/asp)*zoom;
+ C.position.set(-Math.sin(yaw)*0-fit*Math.sin(yaw)*Math.cos(pit),fit*Math.sin(pit),fit*Math.cos(yaw)*Math.cos(pit));C.lookAt(0,0,0);R.render(S,C)}
+function size(){const w=box.clientWidth,h=box.clientHeight;asp=w/h;C.aspect=asp;C.updateProjectionMatrix();R.setSize(w,h);draw()}
+new ResizeObserver(size).observe(box);
+const pts=new Map(),cv=R.domElement;
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,e)};
+cv.onpointerup=cv.onpointercancel=e=>pts.delete(e.pointerId);
+cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;
+ if(pts.size==1){yaw-=(e.clientX-o.clientX)*.008;pit=Math.max(-1.5,Math.min(1.55,pit+(e.clientY-o.clientY)*.008))}
+ else{const q=[...pts.values()].find(v=>v.pointerId!=e.pointerId),dist=v=>Math.hypot(v.clientX-q.clientX,v.clientY-q.clientY);zoom=Math.max(.35,Math.min(2.5,zoom*dist(o)/(dist(e)||1)))}
+ pts.set(e.pointerId,e);draw()};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(2.5,zoom*(1+Math.sign(e.deltaY)*.08)));draw()},{passive:false});
+document.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{[yaw,pit]=x.dataset.v.split(',').map(Number);draw()});
+see.onclick=()=>{const on=see.getAttribute('aria-pressed')!='true';see.setAttribute('aria-pressed',on);foam.forEach(m=>{m.transparent=on;m.opacity=on?.22:1;m.depthWrite=!on;m.needsUpdate=true});draw()};
+el.oninput=()=>{elev.rotation.z=el.value*Math.PI/180;draw()};
+ru.oninput=()=>{rud.rotation.y=ru.value*Math.PI/180;draw()};
+</script></body></html>
