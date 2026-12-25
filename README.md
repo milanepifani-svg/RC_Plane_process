@@ -26,18 +26,22 @@ This brings us to a total of around 160g with two servos, leaving us with 140 gr
 To build the frame we need a proper weight to cm² area of wingsize. I first asked Claude AI to build me the frame, it gave me all the numbers/sizes as well as made me a model : 
 
 Claude AI : 
-Foam	43g
-Glue	8g
-Skewer spars	4g
-Tape	4g
-Pushrods and control horns	5g
-Motor mount	3g
-Total	245.4g
+
+- Foam	43g
+- Glue	8g
+- Skewer spars	4g
+- Tape	4g
+- Pushrods and control horns	5g
+- Motor mount	3g
+- Total	245.4g
+
 
 Piece	Quantity	Size (mm)
-Wing halves	2	400 × 150
-Fuselage sides	2	600 long, 60 tall at the front, tapering from behind the wing to 25 at the tail
-Fuselage top and bottom	2	600 × 40, trimmed to fit
-Horizontal stabilizer	1	300 × 80, rear 25 is the elevator
-Vertical fin	1	110 tall, 130 at the base, 70 at the top, rear 35 is the rudder
 
+- Wing halves	2	400 × 150
+- Fuselage sides	2	600 long, 60 tall at the front, tapering from behind the wing to 25 at the tail
+- Fuselage top and bottom	2	600 × 40, trimmed to fit
+- Horizontal stabilizer	1	300 × 80, rear 25 is the elevator
+- Vertical fin	1	110 tall, 130 at the base, 70 at the top, rear 35 is the rudder
+
+MODEL : https://milanepifani-svg.github.io/RC_Plane_process/Plane-Model.html
