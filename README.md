@@ -25,7 +25,9 @@ This brings us to a total of around 160g with two servos, leaving us with 140 gr
 **Using Claude AI to help me with the frame size**<br>
 To build the frame we need a proper weight to cm² area of wingsize. I first asked Claude AI to build me the frame, it gave me all the numbers/sizes as well as made me a model : 
 
-Claude AI : 
+*Claude AI values :*
+
+Materials : 
 
 - Foam	43g
 - Glue	8g
@@ -48,5 +50,17 @@ MODEL : https://milanepifani-svg.github.io/RC_Plane_process/Plane-Model.html
 
 **Verify Numbers From Claude AI**<br>
 
-Using these sites i can verify the numbers Claude gave me.
--sqdf
+Using this site I can verify the numbers Claude gave me : https://www.ericrobbrc.com/airplane-designer?span=31.5&style=trainer&cells=2&motor=1806&ar=5.3&wt=8.8&fuse=23.6 <br>
+When plugging in all the values Claude gave me the website gives back : wing loading - thrust - balance point - power ratio, as well as a target value for each category.
+
+Values for each category and their target values : 
+
+                |Value      | Target Value
+_________________________________________________________
+- wing loading  : 6.8 oz/ft²| 5-8 (for easy slow landings)
+- thrust/weight : 1.27:1    | 0.7 : 1
+- balance point : 1.6"      | 1.5-1.8"
+- power ratio   : 96 W/lb   | 80w/lb <
+
+This verifies the numbers that Claude AI gave us, it's now safe to proceed with these sizes.
+
