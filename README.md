@@ -62,5 +62,14 @@ _________________________________________________________
 - balance point : 1.6"      | 1.5-1.8"
 - power ratio   : 96 W/lb   | 80w/lb <
 
+| Piece | Quantity | Size (mm) |
+| --- | --- | --- |
+| Wing halves | 2 | 400 × 150 |
+| Fuselage sides | 2 | 600 long, 60 tall at the front, tapering from behind the wing to 25 at the tail |
+| Fuselage top and bottom | 2 | 600 × 40, trimmed to fit |
+| Horizontal stabilizer | 1 | 300 × 80, rear 25 is the elevator |
+| Vertical fin | 1 | 110 tall, 130 at the base, 70 at the top, rear 35 is the rudder |
+
+
 This verifies the numbers that Claude AI gave us, it's now safe to proceed with these sizes.
 
