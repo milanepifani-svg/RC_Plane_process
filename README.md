@@ -38,13 +38,14 @@ Materials :
 - Total	245.4g
 
 
-Piece	Quantity	Size (mm)
+| Piece | Quantity | Size (mm) |
+| --- | --- | --- |
+| Wing halves | 2 | 400 × 150 |
+| Fuselage sides | 2 | 600 long, 60 tall at the front, tapering from behind the wing to 25 at the tail |
+| Fuselage top and bottom | 2 | 600 × 40, trimmed to fit |
+| Horizontal stabilizer | 1 | 300 × 80, rear 25 is the elevator |
+| Vertical fin | 1 | 110 tall, 130 at the base, 70 at the top, rear 35 is the rudder |
 
-- Wing halves	2	400 × 150
-- Fuselage sides	2	600 long, 60 tall at the front, tapering from behind the wing to 25 at the tail
-- Fuselage top and bottom	2	600 × 40, trimmed to fit
-- Horizontal stabilizer	1	300 × 80, rear 25 is the elevator
-- Vertical fin	1	110 tall, 130 at the base, 70 at the top, rear 35 is the rudder
 
 MODEL : https://milanepifani-svg.github.io/RC_Plane_process/Plane-Model.html
 
@@ -57,18 +58,18 @@ Values for each category and their target values :
 
                 |Value      | Target Value
 _________________________________________________________
-- wing loading  : 6.8 oz/ft²| 5-8 (for easy slow landings)
-- thrust/weight : 1.27:1    | 0.7 : 1
-- balance point : 1.6"      | 1.5-1.8"
-- power ratio   : 96 W/lb   | 80w/lb <
+- wing loading  | 6.8 oz/ft²| 5-8 (for easy slow landings)
+- thrust/weight | 1.27:1    | 0.7 : 1
+- balance point | 1.6"      | 1.5-1.8"
+- power ratio   | 96 W/lb   | 80w/lb <
 
-| Piece | Quantity | Size (mm) |
+| Category | Value | Target Value |
 | --- | --- | --- |
-| Wing halves | 2 | 400 × 150 |
-| Fuselage sides | 2 | 600 long, 60 tall at the front, tapering from behind the wing to 25 at the tail |
-| Fuselage top and bottom | 2 | 600 × 40, trimmed to fit |
-| Horizontal stabilizer | 1 | 300 × 80, rear 25 is the elevator |
-| Vertical fin | 1 | 110 tall, 130 at the base, 70 at the top, rear 35 is the rudder |
+| wing loading  | 6.8 oz/ft²| 5-8 (for easy slow landings) |
+| thrust/weight | 1.27:1    | 0.7 : 1 |
+| balance point | 1.6"      | 1.5-1.8" |
+| power ratio   | 96 W/lb   | 80w/lb < |
+
 
 
 This verifies the numbers that Claude AI gave us, it's now safe to proceed with these sizes.
