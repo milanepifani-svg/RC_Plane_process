@@ -56,12 +56,6 @@ When plugging in all the values Claude gave me the website gives back : wing loa
 
 Values for each category and their target values : 
 
-                |Value      | Target Value
-_________________________________________________________
-- wing loading  | 6.8 oz/ft²| 5-8 (for easy slow landings)
-- thrust/weight | 1.27:1    | 0.7 : 1
-- balance point | 1.6"      | 1.5-1.8"
-- power ratio   | 96 W/lb   | 80w/lb <
 
 | Category | Value | Target Value |
 | --- | --- | --- |
@@ -70,7 +64,6 @@ _________________________________________________________
 | balance point | 1.6"      | 1.5-1.8" |
 | power ratio   | 96 W/lb   | 80w/lb < |
 
+This verifies the numbers that Claude AI gave us, it's now safe to proceed with the model the AI provided me.
 
-
-This verifies the numbers that Claude AI gave us, it's now safe to proceed with these sizes.
 
