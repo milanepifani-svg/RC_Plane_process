@@ -1,4 +1,4 @@
-## RC_Plane_process
+## RC_Plane_process<br>
 **Process on me making an RC plane, buying electronics and building the frame.**
 
 ## Reasearch Process
@@ -8,8 +8,7 @@ For my research I first started by looking at the needed components. For this I 
 - **[HOW RC AIRPLANES WORK (Intro to RC Electronics for Beginners)](https://www.youtube.com/watch?v=8-lqaNBlaDs)** Explains what components are needed for an RC plane.
 - **[Michael Wargo Instruction: Batteries. Choosing the right battery. All you need to know.](https://www.youtube.com/watch?v=DRv_TM98sJM&t)** Explains what batteries are best depending on the size of the plane.
 
-Since this is my first time making something like this I will start by making a small plane. In addition, upon a bit more reasearch, the heavieast i can make a plane without having to declare it is 250g, so i would ideally want to be under this threshold to avoid having to spend extra time doing paperwork required to register it.
-
+Since this is my first time making something like this I will start by making a small plane. In addition, upon a bit more reasearch, the heavieast i can make a plane without having to declare it is 250g, so i would ideally want to be under this threshold to avoid having to spend extra time doing paperwork required to register it.<br>
 If I want to be under 250g I should aim for around 150g for just the components, this should give me enough leeway on the frame.
 
 **Parts I decided on :**
@@ -22,8 +21,8 @@ If I want to be under 250g I should aim for around 150g for just the components,
 
 This brings us to a total of around 160g with two servos, leaving us with 140 grams to build the frame.
 
-# Frame
-**Using Claude AI to help me with the frame size**
+# Frame<br>
+**Using Claude AI to help me with the frame size**<br>
 To build the frame we need a proper weight to cm² area of wingsize. I first asked Claude AI to build me the frame, it gave me all the numbers/sizes as well as made me a model : 
 
 Claude AI : 
@@ -47,8 +46,7 @@ Piece	Quantity	Size (mm)
 
 MODEL : https://milanepifani-svg.github.io/RC_Plane_process/Plane-Model.html
 
-**Verify Numbers From Claude AI**
-**Using these sites I can run the numbers and verify them :
-- **
--
+**Verify Numbers From Claude AI**<br>
 
+Using these sites i can verify the numbers Claude gave me.
+-sqdf
