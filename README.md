@@ -9,6 +9,7 @@ For my research I first started by looking at the needed components. For this I 
 - **[Michael Wargo Instruction: Batteries. Choosing the right battery. All you need to know.](https://www.youtube.com/watch?v=DRv_TM98sJM&t)** Explains what batteries are best depending on the size of the plane.
 
 Since this is my first time making something like this I will start by making a small plane. In addition, upon a bit more reasearch, the heavieast i can make a plane without having to declare it is 250g, so i would ideally want to be under this threshold to avoid having to spend extra time doing paperwork required to register it.
+
 If I want to be under 250g I should aim for around 150g for just the components, this should give me enough leeway on the frame.
 
 **Parts I decided on :**
@@ -45,3 +46,9 @@ Piece	Quantity	Size (mm)
 - Vertical fin	1	110 tall, 130 at the base, 70 at the top, rear 35 is the rudder
 
 MODEL : https://milanepifani-svg.github.io/RC_Plane_process/Plane-Model.html
+
+**Verify Numbers From Claude AI**
+**Using these sites I can run the numbers and verify them :
+- **
+-
+
